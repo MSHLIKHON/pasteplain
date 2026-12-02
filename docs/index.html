@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasteplain — Clean text, keep its meaning</title>
+<meta name="description" content="Try Pasteplain: a Unicode-aware text cleaner for pasted prose and PDF line breaks. Runs locally in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23392b80'/%3E%3Cpath d='M20 45V19h15a9 9 0 010 18H20' fill='none' stroke='%23d9f685' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#">p<span class="brand-dot">.</span> <span>pasteplain</span></a><nav aria-label="Main"><a href="#how">How it works</a><a href="https://github.com/MSHLIKHON/pasteplain">GitHub</a><a class="version" href="https://www.npmjs.com/package/pasteplain">npm · v0.1.0</a></nav></header>
+<main>
+<section class="intro"><div class="eyebrow">LESS MESS. MORE MEANING.</div><h1>Your text.<br><span>A little clearer.</span></h1><div class="intro-bottom"><p>Turn messy pasted text into clean, usable words.<br>Keep the languages, emoji, and meaning intact.</p><button class="install" id="install" type="button" aria-label="Copy npm install command"><code>npm install pasteplain</code><span>Copy</span></button></div></section>
+<section class="playground" aria-labelledby="playground-title"><div class="toolbar"><h2 id="playground-title">The playground</h2><div class="modes" role="group" aria-label="Cleaning mode"><button aria-pressed="true" data-mode="plain">Plain text</button><button aria-pressed="false" data-mode="pdf">PDF prose</button><button aria-pressed="false" data-mode="code">Code</button></div></div>
+<p id="mode-note">Normalizes spaces and line breaks. Keeps meaningful Unicode characters.</p>
+<div class="editors"><div class="editor"><div class="editor-label"><label for="input">BEFORE</label><span id="input-count">0 characters</span></div><textarea id="input" spellcheck="false" placeholder="Paste your text here…"></textarea><div class="editor-footer"><span>Try an example</span><button data-sample="messy">Messy text</button><button data-sample="pdf">PDF</button><button data-sample="unicode">Unicode</button></div></div><div class="editor output"><div class="editor-label"><label for="output">AFTER</label><span id="output-count">0 characters</span></div><textarea id="output" readonly aria-label="Cleaned text" placeholder="Clean text appears here…"></textarea><div class="editor-footer"><span id="change-summary">No changes needed</span><button id="copy" type="button">Copy result</button></div></div></div>
+<div class="report"><span class="report-title">CHANGE REPORT</span><div id="changes"></div></div><p class="privacy">Your text stays in this browser. No uploads, accounts, or saved history.</p></section>
+<div id="status" class="sr-only" role="status" aria-live="polite"></div>
+<section class="details" id="how"><div><div class="eyebrow">SMALL PACKAGE. CAREFUL DEFAULTS.</div><h2>Clean up the noise.<br>Keep what matters.</h2><p>Pasteplain handles common copy-and-paste friction with a small, dependency-free API.</p><a href="https://github.com/MSHLIKHON/pasteplain#readme">Read the documentation</a></div><div class="features"><article><span>01 / TEXT</span><h3>Space to breathe</h3><p>Collapse extra spaces, normalize line endings, and tidy blank lines.</p></article><article><span>02 / UNICODE</span><h3>Language stays intact</h3><p>Preserves joiners, direction marks, and emoji variation selectors. Not every invisible character is unnecessary.</p></article><article><span>03 / CONTROL</span><h3>See every cleanup step</h3><p>Get a report of transformations. PDF mode joins single line breaks; code mode leaves input untouched.</p></article></div></section>
+<section class="api"><div><div class="eyebrow">A SMALL API, READY TO USE</div><h2>One import.<br>Cleaner text.</h2><p>ES modules · TypeScript declarations · MIT license</p></div><pre><code>import { cleanPaste } from 'pasteplain';
+
+const { text, changes } = cleanPaste(
+  '  Hello   world!  '
+);
+
+// text: 'Hello world!'</code></pre></section>
+<aside class="limitations">A little context: PDF mode is a heuristic for prose, and can flatten lists or poetry. Code mode preserves everything. Pasteplain cleans plain text; it is not an HTML sanitizer.</aside>
+</main><footer><a class="brand" href="#">pasteplain<span class="brand-dot">.</span></a><span>Less friction between copy and paste.</span><a href="https://www.npmjs.com/package/pasteplain">Get it on npm</a></footer>
+</body></html>

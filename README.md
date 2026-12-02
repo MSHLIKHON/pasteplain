@@ -3,6 +3,8 @@
 A small, dependency-free text cleanup package for Node.js and modern browsers.
 Includes TypeScript declarations. No clipboard permissions, network requests, or telemetry.
 
+[Try the live playground](https://mshlikhon.github.io/pasteplain/) · [Report a bug](https://github.com/MSHLIKHON/pasteplain/issues)
+
 ## Install and try
 
 Package name: `pasteplain`. Install from npm:
