@@ -1,9 +1,25 @@
 # Pasteplain
 
+[![npm version](https://img.shields.io/npm/v/pasteplain)](https://www.npmjs.com/package/pasteplain)
+[![Tests](https://github.com/MSHLIKHON/pasteplain/actions/workflows/test.yml/badge.svg)](https://github.com/MSHLIKHON/pasteplain/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A small, dependency-free text cleanup package for Node.js and modern browsers.
 Includes TypeScript declarations. No clipboard permissions, network requests, or telemetry.
 
 [Try the live playground](https://mshlikhon.github.io/pasteplain/) · [Report a bug](https://github.com/MSHLIKHON/pasteplain/issues)
+
+## What it does
+
+| Input problem | Behavior |
+| --- | --- |
+| Repeated spaces or tabs | Collapses them in plain mode |
+| CRLF or CR line endings | Normalizes them to LF |
+| PDF prose broken across lines | Opt-in `pdf: true` joins single line breaks |
+| Meaningful Unicode joiners and emoji | Preserves them |
+| Source code | Code mode returns the input unchanged |
+
+The PDF option processes text already copied or extracted from a PDF. It does not read PDF files.
 
 ## Install and try
 

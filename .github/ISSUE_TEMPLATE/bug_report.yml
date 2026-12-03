@@ -1,0 +1,35 @@
+name: Bug report
+description: Report an unexpected text transformation or CLI problem.
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: Please use a small example without passwords, personal information, or private document text.
+  - type: input
+    id: version
+    attributes:
+      label: Pasteplain version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version or browser, and operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include the input and options or CLI command. Use Unicode escapes for invisible characters when possible.
+      render: javascript
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual output
+    validations:
+      required: true
