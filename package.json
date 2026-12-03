@@ -53,6 +53,6 @@
   },
   "homepage": "https://github.com/MSHLIKHON/pasteplain#readme",
   "bin": {
-    "pasteplain": "./bin/pasteplain.js"
+    "pasteplain": "bin/pasteplain.js"
   }
 }
