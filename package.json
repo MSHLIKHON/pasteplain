@@ -1,6 +1,6 @@
 {
   "name": "pasteplain",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Conservative, Unicode-aware pasted text cleanup with an auditable change report.",
   "type": "module",
   "exports": {
@@ -14,7 +14,8 @@
     "index.js",
     "index.d.ts",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "bin/"
   ],
   "scripts": {
     "test": "node --test",
@@ -34,7 +35,8 @@
     "plain-text",
     "text-cleaner",
     "paste-cleaner",
-    "typescript"
+    "typescript",
+    "cli"
   ],
   "main": "./index.js",
   "sideEffects": false,
@@ -49,5 +51,8 @@
   "bugs": {
     "url": "https://github.com/MSHLIKHON/pasteplain/issues"
   },
-  "homepage": "https://github.com/MSHLIKHON/pasteplain#readme"
+  "homepage": "https://github.com/MSHLIKHON/pasteplain#readme",
+  "bin": {
+    "pasteplain": "./bin/pasteplain.js"
+  }
 }

@@ -34,6 +34,25 @@ cleanPaste('  const x = "a  b";\r\n', { mode: 'code' });
 // Returns the input exactly, with an empty changes array.
 ```
 
+## Command line
+
+Available in v0.2.0 and later:
+
+```sh
+npx pasteplain notes.txt
+cat notes.txt | npx pasteplain --pdf
+npx pasteplain --json notes.txt
+npx pasteplain --report notes.txt > cleaned.txt
+```
+
+`--mode code` preserves text exactly. `--json` outputs text and changes;
+`--report` sends changes to stderr while stdout contains only the result.
+Use `-` for stdin or `-- -filename.txt` for filenames starting with a dash.
+`--help` lists options. UTF-8 input only; invalid encoding exits with an error.
+Input is read into memory in full. Output adds no newline unless using JSON.
+The CLI never edits source files. Never redirect output to the input file;
+your shell would truncate it before Pasteplain reads it.
+
 ## Behavior
 
 Plain mode normalizes CRLF/CR to LF, removes a leading byte order mark and selected
